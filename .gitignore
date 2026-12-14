@@ -1,0 +1,5 @@
+**/localize.json
+**/localize.local.json
+**/.local/
+**/__pycache__/
+*.pyc

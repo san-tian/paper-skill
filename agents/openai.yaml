@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper"
+  short_description: "按 OSDI/SOSP/ASPLOS/MLSys 标准编写与审校 Infra 学术论文、顶会图表及实验消融"
+  default_prompt: "使用 $paper，按系统与 AI Infra 顶会标准梳理立意、撰写或审校论文正文、重画顶会风格图表并核查实验与数据边界。"
