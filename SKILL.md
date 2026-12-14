@@ -69,5 +69,6 @@ description: 编写、修订和审校系统与 AI Infra 顶会学术论文（OSD
 
 仓库：[san-tian/paper-skill](https://github.com/san-tian/paper-skill)。通用规则见 [skill4skill](https://github.com/san-tian/skill4skill/blob/main/SKILL.md#git-同步与发布)。
 
-- **当前方式：待用户选择**（首次发布初始化 `main`；后续迭代按用户选定的 PR 或直推 `main` 方式持续执行，不自行切换）。
-- 每次修改完成后同步 GitHub，交付时明确报告提交或 PR 链接及实际同步状态。
+- **当前方式：直推 `main`。** 本 Skill 每次修改后正常提交并直接 push 到 GitHub 的 `main` 分支（不默认使用 force push 或覆盖他人提交；出现远端更新先整合变更，遇到分支保护不绕过）。
+- 发布方式由用户决定并记录在本节，持续有效；不因自行判断成熟度而切换，也不逐次重复询问。
+- 交付时明确报告提交链接及实际同步状态。
