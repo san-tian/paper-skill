@@ -39,7 +39,7 @@
   - **ACL / ARR 专属结构规范（Venue: ACL）**：
     - 8 页硬上限覆盖 Title/Abstract 至 `Conclusion` 及全部正文图表（短文 ≤ 4 页；Camera-Ready +1 页），多出一行即存在 desk-reject 风险。
     - `Limitations`（强制必填，紧随 `Conclusion` 之后、`References` 之前）、`Ethical Considerations`（可选）、`References` 与 `Appendices` 均不计入 8 页正文页数。
-    - 推荐 8 页 ACL 章节布局：`1 Introduction` → `2 Preliminaries` → `3 Method`（含 `Overview`、原理分析与完整推理/系统流程，**绝不把推理流程拆到后半篇 Serving 章**）→ `4 Experiments`（含统一 `Experimental Setup`）→ `5 Serving Evaluation`（或 `Analysis`）→ `6 Related Work`（置于 Conclusion 前可保持前半篇叙事冲力）→ `7 Conclusion` → `Limitations` & `Ethical Considerations` → `References` → `Appendices`。
+    - 推荐 8 页 ACL 6 章布局：`1 Introduction` → `2 Preliminaries` → `3 Method`（含 `Overview`、原理/架构分析与完整推理系统设计，如 `Prefix Cache Sharing` / `Local Window Replay` / `Multi-Adapter Execution`，**绝不把推理方法拆到后面的实验章，也不让推理方法单薄失衡**）→ `4 Experiments`（含统一 `Experimental Setup`，将模型实验与 Serving 实验统一收束在同一章下，**不单独另起平行的 `Serving Evaluation` 大章**）→ `5 Related Work`（置于 Conclusion 前可保持前半篇叙事冲力）→ `6 Conclusion` → `Limitations` & `Ethical Considerations` → `References` → `Appendices`。
 - **摘要黄金节奏（对标 vLLM / DistServe / NanoFlow / POD-Attention / RLinf / ACL 顶会）**：
   - **长度与比例平衡**（*Case: ACL*）：约 **150–175 词（约 22–26 行）**，避免臃肿塞满首页整左栏，也避免“背景过短、实验过长”的头轻脚重；推荐背景与痛点（~25%–30%）→ 方法范式与架构匹配（~30%–35%）→ 精炼量化结论（~25%–30%）→ **1 句收尾总结**（~10%，呼应标题与核心立意，不能戛然而止在某个局部实验指标上）。
   - **早亮工作**：`We present` / `We propose` 必须出现在摘要前 **30%–40%**（约第 3 句、第 7–10 行），不能拖到后半段。
@@ -67,7 +67,7 @@
 
 ## 5. 系统设计（§3 Design）与实现（§3.5 / §4 Implementation）
 
-- **大改前先对齐整章大纲与逻辑顺序**：确认各小节先后关系（例如由内而外：`Overview → Per-SM → Dispatch → Memory → Implementation`，或 ACL 范式：`Overview → Theoretical Condition → Architectural Regimes → Inference Workflow`）；整套方法须统一收束在 Method 章内，避免把推理/系统工作流割裂到后面的实验章节。
+- **大改前先对齐整章大纲与逻辑顺序**：确认各小节先后关系（例如由内而外：`Overview → Per-SM → Dispatch → Memory → Implementation`，或 ACL 范式：`Overview → Theoretical Condition → Architectural Regimes → Prefix Cache Sharing → Local Window Replay → Multi-Adapter Execution`）；整套方法（算法/理论与推理系统设计）须统一收束且篇幅均衡地放在 Method 章内，避免推理方法单薄或被割裂到实验章节。
 - **单开 Overview（§3.1）的学术美学**：
   - 开章首句须有高层学术承接（先承接核心硬件饱和前提，再自然过渡到静态资源约束，不生硬以 `Our goal is ...` 或土气句子直接开篇）。
   - 交代各小节路线时，必须讲清它们之间的**内在因果或层级递进逻辑**（为什么先做 A、再做 B、再做 C），不能干巴巴枚举。
