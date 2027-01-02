@@ -24,12 +24,13 @@
   - **警惕跨子领域术语撞车**（*Case: ACL*）：动笔前对齐目标社区与团队惯用词（如在 LLM / Agent 语境下，`Memory` 特指长期记忆机制，绝不能把 KV Cache / Prompt Context 称为 `Memory`；同时遵循社区通用短语如 `Multi-LoRA Serving`）。
   - **小标题（`\subsection` / `\paragraph`）学术规范**（*Case: ACL*）：
     - 严禁出现 `and`；若一节确实包含两件独立的事，直接拆成两节，不硬挤在一起。
+    - 严禁使用**问句形式**的小标题（如 `What Does Cache Preservation Cost During Adaptation?`），一律使用平实客观的陈述性名词短语。
     - 保持 **2–3 个词**、平实克制、同级抽象平行的标准学术路标（*Example*：`Preliminaries`、`Overview`、`Experimental Setup`、`Architectural Comparison`、`Placement Ablations`、`Downstream Benchmarks`、`Serving Throughput`、`Concurrency Scaling`、`Replay Fidelity`、`Adapter Switching`）。
     - **严禁把具体超参数/规模数字（如 `Rank-32`、`1,000-RPM`）、具体模型版本号或括号代号（如 `DeepSeek-V4.1-Flash`、`(NST-100)`）、以及工程/博客黑话（如 `Deployed`、`Live`、`Prefix-Key`、`Three-Phase`）塞进小标题**。
   - 核心方法/系统命名须对标领域顶会（如 *PagedAttention*、*NanoFlow*、*POD-Attention*），做到简短直白且带硬件/系统锚点（*Example*：`Intra-SM VLM–FM Multiplexing` 优于生硬的 `static resource-bounded co-execution`）。
   - 不在正文或附录暴露内部函数/算子实现代号、实验脚本标识或批次名（*Example*：不写 `pod_fm_attn`、`Campaign A/B`、`decoder-half`、`part3c_...`），不造模糊黑话（*Example*：不用含义不明的 `resource-rule violations`）。
   - 绝不以尚未在前文定义过的新概念直接开段（*Example*：未定义 `serial wall` 前不能在段首突然以它主语起句）。
-- **列表唯一允许处**：全文仅 Introduction（如末尾 Contributions）可使用项目列表；**Intro 之后正文、References 与附录一律禁用项目列表**，全部写为连贯学术段落。
+- **列表唯一允许处**：全文仅 Introduction（如末尾 Contributions）可使用项目列表；**Intro 之后正文、Method、References 与附录一律禁用项目列表与编号段落列表（`1. ... 2. ... 3. ...`）**，全部写为连贯学术段落或规范小节（*Case: ACL*）。
 - **修改已有定稿段落的协作原则**：对用户已经打磨认可的段落（尤其是摘要），禁止擅自推翻重写；如需压缩或调整，优先通过 PR 句内 Diff 呈现具体删改对照，不靠大段口头文字解释改了哪里。
 
 ## 2. 会议模板、页数预算与摘要（Abstract）
@@ -84,7 +85,7 @@
 ## 6. 相关工作（Related Work）、讨论与附录规范
 
 - **Related Work 写法**：
-  - 按研究脉络**归纳分类与评述**，严禁清单式枚举论文；小标题同样**禁止含 `and`**。
+  - 按研究脉络**归纳分类与评述**，严禁清单式枚举论文；小标题同样**禁止含 `and`**，且**每个小段严格聚焦单一主题**（不把两类独立文献硬拼在同一段，如把 `Multi-LoRA serving and KV-sharing models` 拆为两段各自展开，*Case: ACL*）。
   - **拿捏提及自身工作的分寸**：既不要露骨地写“本工作基于前人拓展”，也不要删到完全不提自己；每段末尾用 1 句自然点出本文相对该路线的差异或互补定位即可。
   - 溯源完整覆盖直接对比引擎、关键前序工作与相邻 GPU 共享/异步控制方向。
 - **Discussion 与 Draft 边界**：
